@@ -7,10 +7,13 @@ import { PhoneFrame } from "@/components/phone-frame";
 import { ProgressStepper } from "@/components/progress-stepper";
 import { ScreenHeader } from "@/components/screen-header";
 import { useRebound } from "@/components/rebound-provider";
-import { ReadinessVisual } from "@/components/visuals";
 
 export default function ReadinessPage() {
   const { readiness } = useRebound();
+  const completedCriteria = readiness.criteria.filter((criterion) => criterion.complete).length;
+  const nextFocus =
+    readiness.criteria.find((criterion) => !criterion.complete)?.label ||
+    "Ready for light training";
 
   return (
     <PhoneFrame>
@@ -26,21 +29,44 @@ export default function ReadinessPage() {
           steps={["Home", "Intake", "Plan", "Progress", "Ready"]}
         />
 
-        <ReadinessVisual />
-
-        <section className="readiness-card">
+        <section className="readiness-card readiness-card-primary">
           <div className="readiness-score">
             <span>{readiness.score}</span>
             <small>Readiness score</small>
           </div>
 
           <div className="readiness-copy">
+            <p className="hero-label">Return to play</p>
             <span className={`status-pill status-${readiness.status.tone}`}>
               {readiness.status.label}
             </span>
             <p>{readiness.recommendation}</p>
           </div>
         </section>
+
+        <section className="readiness-summary-grid">
+          <article className="mini-card">
+            <CheckCircle2 size={18} />
+            <div>
+              <p className="hero-label">Criteria cleared</p>
+              <strong>
+                {completedCriteria}/{readiness.criteria.length} complete
+              </strong>
+            </div>
+          </article>
+          <article className="mini-card">
+            <CircleDashed size={18} />
+            <div>
+              <p className="hero-label">Next focus</p>
+              <strong>{nextFocus}</strong>
+            </div>
+          </article>
+        </section>
+
+        <div className="section-title-row section-title-spaced">
+          <h3>Readiness checklist</h3>
+          <span>{completedCriteria}/4 complete</span>
+        </div>
 
         <section className="stack">
           {readiness.criteria.map((criterion) => (

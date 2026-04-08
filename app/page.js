@@ -11,7 +11,7 @@ import { useRebound } from "@/components/rebound-provider";
 import { HeroRecoveryVisual } from "@/components/visuals";
 
 export default function HomePage() {
-  const { readiness, athlete } = useRebound();
+  const { athlete } = useRebound();
 
   return (
     <PhoneFrame>
@@ -72,16 +72,6 @@ export default function HomePage() {
             title="Clear recovery roadmap"
             copy="See the current phase, today's tasks, and what unlocks return to training."
           />
-        </section>
-
-        <section className="score-strip">
-          <div>
-            <p className="hero-label">Current readiness</p>
-            <strong>{readiness.score}%</strong>
-          </div>
-          <span className={`status-pill status-${readiness.status.tone}`}>
-            {readiness.status.label}
-          </span>
         </section>
       </div>
       <BottomNavigation />

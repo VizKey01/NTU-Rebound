@@ -78,7 +78,7 @@ button {
 
 .screen {
   height: 844px;
-  padding: 56px 18px 108px;
+  padding: 56px 18px 148px;
   background: var(--screen);
   overflow-y: auto;
   scrollbar-width: none;
@@ -94,13 +94,13 @@ button {
 }
 
 .screen-header {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .brand-lockup {
   display: flex;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .rebound-logo {
@@ -204,7 +204,7 @@ button {
 .journey-visual,
 .progress-visual-card,
 .readiness-visual-card {
-  padding: 18px;
+  padding: 16px;
 }
 
 .hero-badge {
@@ -220,8 +220,8 @@ button {
 }
 
 .hero-title {
-  margin: 16px 0 8px;
-  font-size: 2.2rem;
+  margin: 14px 0 8px;
+  font-size: 2rem;
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -233,7 +233,7 @@ button {
 }
 
 .hero-visual {
-  margin-top: 18px;
+  margin-top: 14px;
 }
 
 .hero-visual-header,
@@ -256,7 +256,7 @@ button {
 
 .hero-visual-title {
   margin: 4px 0 0;
-  font-size: 1.1rem;
+  font-size: 1rem;
   line-height: 1.3;
 }
 
@@ -277,14 +277,14 @@ button {
 
 .hero-visual-body,
 .body-focus-card {
-  gap: 14px;
-  margin-top: 14px;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .body-figure {
-  width: 112px;
-  min-width: 112px;
-  height: 152px;
+  width: 92px;
+  min-width: 92px;
+  height: 126px;
   display: grid;
   place-items: center;
   border-radius: 20px;
@@ -293,12 +293,12 @@ button {
 }
 
 .body-figure-compact {
-  height: 132px;
+  height: 120px;
 }
 
 .athlete-figure {
-  width: 88px;
-  height: 124px;
+  width: 72px;
+  height: 104px;
 }
 
 .stat-grid,
@@ -320,7 +320,7 @@ button {
 .stat-box,
 .quick-item,
 .hero-highlight > div {
-  padding: 12px;
+  padding: 10px;
   border-radius: 16px;
   background: var(--surface-muted);
   border: 1px solid #eef2f6;
@@ -344,7 +344,7 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 14px;
 }
 
 .hero-label {
@@ -363,7 +363,7 @@ button {
 }
 
 .hero-actions {
-  margin-top: 18px;
+  margin-top: 14px;
 }
 
 .btn {
@@ -504,6 +504,21 @@ button {
   color: var(--text);
 }
 
+.readiness-card-primary {
+  margin-top: 0;
+}
+
+.readiness-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.section-title-spaced {
+  margin-bottom: 12px;
+}
+
 .summary-score svg {
   color: var(--primary);
 }
@@ -535,49 +550,53 @@ button {
 }
 
 .stepper {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 16px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-
-.step {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: max-content;
-}
-
-.step-dot {
-  width: 26px;
-  height: 26px;
   display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #eef2f7;
-  color: var(--muted);
-  font-size: 0.76rem;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04);
+}
+
+.stepper-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stepper-current {
+  font-size: 0.92rem;
   font-weight: 700;
 }
 
-.step.is-current .step-dot {
-  background: var(--primary);
-  color: #ffffff;
-}
-
-.step-label {
+.stepper-count {
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
-.step-divider {
-  width: 10px;
-  height: 2px;
+.stepper-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-segment {
+  flex: 1;
+  height: 6px;
   border-radius: 999px;
-  background: #d9e0ea;
+  background: #e8edf4;
+}
+
+.step-segment.is-complete {
+  background: #b7d4ff;
+}
+
+.step-segment.is-current {
+  background: var(--primary);
 }
 
 .inline-note {
@@ -914,11 +933,11 @@ button {
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: 14px;
+  bottom: 12px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
-  padding: 8px 6px;
+  padding: 6px;
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(17, 24, 39, 0.08);
@@ -926,7 +945,7 @@ button {
 }
 
 .nav-link {
-  min-height: 56px;
+  min-height: 52px;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -979,7 +998,8 @@ button {
   .quick-grid,
   .milestone-grid,
   .phase-pills,
-  .metrics-grid {
+  .metrics-grid,
+  .readiness-summary-grid {
     grid-template-columns: 1fr;
   }
 
