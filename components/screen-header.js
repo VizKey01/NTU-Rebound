@@ -4,12 +4,15 @@ export function ScreenHeader({
   subtitle,
   actionIcon: ActionIcon,
   actionLabel,
+  action,
 }) {
   return (
     <header className="screen-header">
       <div className="screen-header-top">
         <p className="eyebrow">{eyebrow}</p>
-        {ActionIcon && actionLabel ? (
+        {action ? (
+          action
+        ) : ActionIcon && actionLabel ? (
           <div className="header-action">
             <ActionIcon size={16} />
             <span>{actionLabel}</span>

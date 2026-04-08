@@ -1,10 +1,16 @@
+"use client";
+
+import { useRebound } from "@/components/rebound-provider";
+
 export function ProgressStepper({ current, steps }) {
+  const { copy } = useRebound();
+
   return (
     <div className="stepper" aria-label="Prototype flow progress">
       <div className="stepper-meta">
         <strong className="stepper-current">{steps[current]}</strong>
         <span className="stepper-count">
-          Step {current + 1} of {steps.length}
+          {copy.common.step} {current + 1} {copy.common.of} {steps.length}
         </span>
       </div>
 

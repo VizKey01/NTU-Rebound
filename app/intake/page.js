@@ -6,31 +6,40 @@ import { IntakeForm } from "@/components/intake-form";
 import { PhoneFrame } from "@/components/phone-frame";
 import { ProgressStepper } from "@/components/progress-stepper";
 import { ScreenHeader } from "@/components/screen-header";
+import { useRebound } from "@/components/rebound-provider";
 import { BodyFocusVisual } from "@/components/visuals";
 
 export default function IntakePage() {
+  const { copy, intake } = useRebound();
+
   return (
     <PhoneFrame>
       <div className="screen">
         <ScreenHeader
-          eyebrow="Quick intake"
-          title="Tell us what happened"
-          subtitle="A few simple answers are enough to build today&apos;s recovery plan."
+          eyebrow={copy.intake.eyebrow}
+          title={copy.intake.title}
+          subtitle={copy.intake.subtitle}
           actionIcon={TimerReset}
-          actionLabel="2 min"
+          actionLabel={`2 ${copy.common.minutes}`}
         />
 
         <ProgressStepper
           current={1}
-          steps={["Home", "Intake", "Plan", "Progress", "Ready"]}
+          steps={[
+            copy.nav.home,
+            copy.nav.intake,
+            copy.nav.plan,
+            copy.nav.progress,
+            copy.nav.ready,
+          ]}
         />
 
         <div className="inline-note">
           <ChevronRight size={16} />
-          <span>Clean inputs, quick choices, and one clear next step.</span>
+          <span>{copy.intake.helper}</span>
         </div>
 
-        <BodyFocusVisual />
+        <BodyFocusVisual copy={copy} intake={intake} />
 
         <IntakeForm />
       </div>

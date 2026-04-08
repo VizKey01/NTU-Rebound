@@ -160,6 +160,17 @@ button {
   font-weight: 600;
 }
 
+.header-icon-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
 .screen-title {
   margin: 0;
   font-size: 1.95rem;
@@ -228,6 +239,12 @@ button {
 
 .hero-subtitle {
   margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hero-case-copy {
+  margin: 10px 0 0;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -366,6 +383,16 @@ button {
   margin-top: 14px;
 }
 
+.hero-tertiary-link {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -464,6 +491,12 @@ button {
   line-height: 1.5;
 }
 
+.progress-summary-copy {
+  margin: 10px 0 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .score-strip,
 .summary-card,
 .readiness-card {
@@ -504,8 +537,24 @@ button {
   color: var(--text);
 }
 
+.readiness-score span small {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
 .readiness-card-primary {
   margin-top: 0;
+}
+
+.phase-logic-grid {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.progress-focus-card {
+  margin-top: 14px;
 }
 
 .readiness-summary-grid {
@@ -671,6 +720,13 @@ button {
   min-height: 54px;
   padding: 14px 16px;
   color: var(--text);
+}
+
+.input-range {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-height: auto;
 }
 
 .selector-card {
@@ -913,6 +969,54 @@ button {
   background: #f8fafc;
 }
 
+.settings-card {
+  padding: 16px;
+  margin-bottom: 14px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04);
+}
+
+.language-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.language-option {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface-muted);
+  border: 1px solid #edf1f5;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.language-option.is-active {
+  background: var(--primary-soft);
+  border-color: #cfe0ff;
+  color: var(--primary);
+}
+
+.settings-preview-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.settings-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -999,7 +1103,8 @@ button {
   .milestone-grid,
   .phase-pills,
   .metrics-grid,
-  .readiness-summary-grid {
+  .readiness-summary-grid,
+  .language-toggle {
     grid-template-columns: 1fr;
   }
 

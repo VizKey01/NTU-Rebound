@@ -10,57 +10,94 @@ import { useRebound } from "@/components/rebound-provider";
 import { RecoveryJourneyVisual } from "@/components/visuals";
 
 export default function PlanPage() {
-  const { athlete, intake, plan, markTaskDone } = useRebound();
+  const { intake, plan, markTaskDone, copy } = useRebound();
+  const phaseIndex =
+    ["pain_management", "mobility", "strength", "return_to_training"].indexOf(
+      plan.currentPhase,
+    ) + 1;
+  const currentPhaseLabel = copy.options.phases[plan.currentPhase];
 
   return (
     <PhoneFrame>
       <div className="screen">
         <ScreenHeader
-          eyebrow="Today&apos;s plan"
-          title="Ankle sprain recovery"
-          subtitle="Focus on mobility, strength, and control before returning to team work."
+          eyebrow={copy.plan.eyebrow}
+          title={copy.plan.title}
+          subtitle={copy.plan.subtitle}
         />
 
         <ProgressStepper
           current={2}
-          steps={["Home", "Intake", "Plan", "Progress", "Ready"]}
+          steps={[
+            copy.nav.home,
+            copy.nav.intake,
+            copy.nav.plan,
+            copy.nav.progress,
+            copy.nav.ready,
+          ]}
         />
 
         <section className="summary-card">
           <div className="summary-copy">
-            <p className="hero-label">Injury summary</p>
-            <h2>{intake.bodyArea} sprain after twisting during play</h2>
-            <p>
-              {athlete.name} reported pain at {intake.painLevel}/10 with{" "}
-              {intake.swelling.toLowerCase()} swelling, aiming to return in 3
-              weeks.
-            </p>
+            <p className="hero-label">{copy.plan.summaryTitle}</p>
+            <h2>{copy.plan.summaryHeading}</h2>
+            <p>{copy.plan.summaryCopy}</p>
           </div>
           <div className="summary-score">
             <Footprints size={22} />
-            <span>{plan.currentPhase}</span>
+            <span>
+              {phaseIndex} / 4
+            </span>
           </div>
         </section>
 
-        <RecoveryJourneyVisual />
+        <section className="phase-logic-grid">
+          <article className="mini-card">
+            <Footprints size={18} />
+            <div>
+              <p className="hero-label">{copy.plan.currentPhaseTitle}</p>
+              <strong>
+                {phaseIndex}/4: {currentPhaseLabel}
+              </strong>
+            </div>
+          </article>
+          <article className="mini-card">
+            <Target size={18} />
+            <div>
+              <p className="hero-label">{copy.plan.whyTitle}</p>
+              <strong>{copy.content.phaseReason[plan.reasonKey]}</strong>
+            </div>
+          </article>
+          <article className="mini-card">
+            <CheckCircle2 size={18} />
+            <div>
+              <p className="hero-label">{copy.plan.unlockTitle}</p>
+              <strong>{copy.content.phaseUnlock[plan.unlockKey]}</strong>
+            </div>
+          </article>
+        </section>
+
+        <RecoveryJourneyVisual copy={copy} currentPhase={plan.currentPhase} />
 
         <section className="stack">
           <div className="section-title-row">
-            <h3>Today&apos;s tasks</h3>
-            <span>{plan.estimatedDuration}</span>
+            <h3>{copy.plan.tasksTitle}</h3>
+            <span>
+              {plan.estimatedDuration} {copy.common.minutes}
+            </span>
           </div>
 
           {plan.tasks.map((task) => (
             <article className="task-card" key={task.id}>
               <div className="task-header">
                 <div>
-                  <h4>{task.title}</h4>
-                  <p>{task.note}</p>
+                  <h4>{copy.content.tasks[task.titleKey].title}</h4>
+                  <p>{copy.content.tasks[task.titleKey].note}</p>
                 </div>
                 {task.done ? (
                   <span className="task-done">
                     <CheckCircle2 size={18} />
-                    Done
+                    {copy.common.done}
                   </span>
                 ) : (
                   <button
@@ -68,13 +105,15 @@ export default function PlanPage() {
                     onClick={() => markTaskDone(task.id)}
                     type="button"
                   >
-                    Mark as Done
+                    {copy.common.markAsDone}
                   </button>
                 )}
               </div>
               <div className="task-meta">
-                <span>{task.duration}</span>
-                <span>{task.phase}</span>
+                <span>
+                  {task.duration} {copy.common.minutes}
+                </span>
+                <span>{copy.options.taskCategories[task.category]}</span>
               </div>
             </article>
           ))}
@@ -84,21 +123,21 @@ export default function PlanPage() {
           <article className="info-card">
             <Target size={18} />
             <div>
-              <p className="hero-label">Next milestone</p>
-              <strong>{plan.nextMilestone}</strong>
+              <p className="hero-label">{copy.plan.nextMilestone}</p>
+              <strong>{copy.content.milestones[plan.nextMilestoneKey]}</strong>
             </div>
           </article>
           <article className="info-card warning-card">
             <AlertTriangle size={18} />
             <div>
-              <p className="hero-label">Caution</p>
-              <strong>{plan.cautionNote}</strong>
+              <p className="hero-label">{copy.plan.caution}</p>
+              <strong>{copy.content.cautions[plan.cautionKey]}</strong>
             </div>
           </article>
         </section>
 
         <Link className="btn btn-primary full-width" href="/progress">
-          View progress
+          {copy.plan.viewProgress}
         </Link>
       </div>
       <BottomNavigation />

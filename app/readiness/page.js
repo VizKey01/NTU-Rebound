@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, CircleDashed, Trophy } from "lucide-react";
+import { CheckCircle2, CircleDashed, Languages, Trophy } from "lucide-react";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { PhoneFrame } from "@/components/phone-frame";
 import { ProgressStepper } from "@/components/progress-stepper";
@@ -9,38 +9,53 @@ import { ScreenHeader } from "@/components/screen-header";
 import { useRebound } from "@/components/rebound-provider";
 
 export default function ReadinessPage() {
-  const { readiness } = useRebound();
+  const { readiness, copy } = useRebound();
   const completedCriteria = readiness.criteria.filter((criterion) => criterion.complete).length;
   const nextFocus =
-    readiness.criteria.find((criterion) => !criterion.complete)?.label ||
-    "Ready for light training";
+    readiness.criteria.find((criterion) => !criterion.complete)?.id ||
+    "ready_light_training";
+  const readinessTone =
+    readiness.status === "ready_light_training"
+      ? "ready"
+      : readiness.status === "almost_ready"
+        ? "close"
+        : "close";
 
   return (
     <PhoneFrame>
       <div className="screen">
         <ScreenHeader
-          eyebrow="Return to play"
-          title="Are you ready?"
-          subtitle="Check the last criteria before starting light football training."
+          eyebrow={copy.readiness.eyebrow}
+          title={copy.readiness.title}
+          subtitle={copy.readiness.subtitle}
         />
 
         <ProgressStepper
           current={4}
-          steps={["Home", "Intake", "Plan", "Progress", "Ready"]}
+          steps={[
+            copy.nav.home,
+            copy.nav.intake,
+            copy.nav.plan,
+            copy.nav.progress,
+            copy.nav.ready,
+          ]}
         />
 
         <section className="readiness-card readiness-card-primary">
           <div className="readiness-score">
-            <span>{readiness.score}</span>
-            <small>Readiness score</small>
+            <span>
+              {readiness.score}
+              <small>/100</small>
+            </span>
+            <small>{copy.readiness.scoreLabel}</small>
           </div>
 
           <div className="readiness-copy">
-            <p className="hero-label">Return to play</p>
-            <span className={`status-pill status-${readiness.status.tone}`}>
-              {readiness.status.label}
+            <p className="hero-label">{copy.readiness.eyebrow}</p>
+            <span className={`status-pill status-${readinessTone}`}>
+              {copy.readiness.labels[readiness.status]}
             </span>
-            <p>{readiness.recommendation}</p>
+            <p>{copy.content.readinessRecommendation[readiness.recommendationKey]}</p>
           </div>
         </section>
 
@@ -48,24 +63,26 @@ export default function ReadinessPage() {
           <article className="mini-card">
             <CheckCircle2 size={18} />
             <div>
-              <p className="hero-label">Criteria cleared</p>
+              <p className="hero-label">{copy.readiness.criteriaCleared}</p>
               <strong>
-                {completedCriteria}/{readiness.criteria.length} complete
+                {completedCriteria}/{readiness.criteria.length} {copy.common.complete}
               </strong>
             </div>
           </article>
           <article className="mini-card">
             <CircleDashed size={18} />
             <div>
-              <p className="hero-label">Next focus</p>
-              <strong>{nextFocus}</strong>
+              <p className="hero-label">{copy.readiness.nextFocus}</p>
+              <strong>{copy.content.nextFocus[nextFocus]}</strong>
             </div>
           </article>
         </section>
 
         <div className="section-title-row section-title-spaced">
-          <h3>Readiness checklist</h3>
-          <span>{completedCriteria}/4 complete</span>
+          <h3>{copy.readiness.checklist}</h3>
+          <span>
+            {completedCriteria}/4 {copy.common.complete}
+          </span>
         </div>
 
         <section className="stack">
@@ -77,8 +94,8 @@ export default function ReadinessPage() {
                 <CircleDashed className="criterion-icon" size={18} />
               )}
               <div>
-                <h3>{criterion.label}</h3>
-                <p>{criterion.detail}</p>
+                <h3>{copy.content.criteria[criterion.detailKey].label}</h3>
+                <p>{copy.content.criteria[criterion.detailKey].detail}</p>
               </div>
             </article>
           ))}
@@ -86,15 +103,18 @@ export default function ReadinessPage() {
 
         <section className="coach-note">
           <Trophy size={18} />
-          <p>
-            Finish the outstanding balance-and-cutting session, then reassess
-            before joining a full football drill block.
-          </p>
+          <p>{copy.content.coachNote}</p>
         </section>
 
-        <Link className="btn btn-secondary full-width" href="/plan">
-          Back to recovery plan
-        </Link>
+        <div className="stack">
+          <Link className="btn btn-secondary full-width" href="/plan">
+            {copy.common.backToRecoveryPlan}
+          </Link>
+          <Link className="btn btn-secondary full-width" href="/settings">
+            <Languages size={18} />
+            {copy.common.settings}
+          </Link>
+        </div>
       </div>
       <BottomNavigation />
     </PhoneFrame>

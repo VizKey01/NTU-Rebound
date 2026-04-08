@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChartSpline, ShieldPlus, Sparkles } from "lucide-react";
+import { ArrowRight, ChartSpline, ClipboardPenLine, Languages, ShieldPlus, Sparkles } from "lucide-react";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { PhoneFrame } from "@/components/phone-frame";
 import { ReboundLogo } from "@/components/rebound-logo";
@@ -11,7 +11,9 @@ import { useRebound } from "@/components/rebound-provider";
 import { HeroRecoveryVisual } from "@/components/visuals";
 
 export default function HomePage() {
-  const { athlete } = useRebound();
+  const { athlete, intake, plan, copy } = useRebound();
+  const goal = copy.content.goal[athlete.goalKey];
+  const currentStage = copy.options.phases[plan.currentPhase];
 
   return (
     <PhoneFrame>
@@ -21,56 +23,70 @@ export default function HomePage() {
         </div>
 
         <ScreenHeader
-          eyebrow="Recovery companion"
-          subtitle="A cleaner recovery flow for athletes who need the next step fast."
+          eyebrow={copy.home.eyebrow}
+          title={copy.home.greeting}
+          subtitle={copy.home.subtitle}
+          action={
+            <Link className="header-icon-button" href="/settings">
+              <Languages size={18} />
+            </Link>
+          }
         />
 
         <section className="hero-panel">
           <div className="hero-badge">
             <Sparkles size={16} />
-            <span>{athlete.name}&apos;s guided plan</span>
+            <span>{copy.home.caseBadge}</span>
           </div>
 
-          <h1 className="hero-title">Recover with clarity</h1>
-          <p className="hero-subtitle">
-            Log the injury, follow today&apos;s work, and check readiness without
-            guessing.
-          </p>
+          <h1 className="hero-title">{copy.home.title}</h1>
+          <p className="hero-subtitle">{copy.home.description}</p>
+          <p className="hero-case-copy">{copy.home.currentCaseCopy}</p>
 
-          <HeroRecoveryVisual />
+          <HeroRecoveryVisual
+            copy={copy}
+            goal={goal}
+            intake={intake}
+            stage={currentStage}
+          />
 
           <div className="hero-highlight">
             <div>
-              <p className="hero-label">Demo athlete</p>
-              <strong>{athlete.name}</strong>
+              <p className="hero-label">{copy.home.currentStageLabel}</p>
+              <strong>{currentStage}</strong>
             </div>
             <div>
-              <p className="hero-label">Goal</p>
-              <strong>{athlete.goal}</strong>
+              <p className="hero-label">{copy.home.goalLabel}</p>
+              <strong>{goal}</strong>
             </div>
           </div>
 
           <div className="hero-actions">
-            <Link className="btn btn-primary" href="/intake">
-              Start Recovery Plan
+            <Link className="btn btn-primary" href="/plan">
+              {copy.common.continuePlan}
               <ArrowRight size={18} />
             </Link>
             <Link className="btn btn-secondary" href="/progress">
-              View My Progress
+              {copy.common.viewProgress}
             </Link>
           </div>
+
+          <Link className="hero-tertiary-link" href="/intake">
+            <ClipboardPenLine size={16} />
+            {copy.home.reviewIntake}
+          </Link>
         </section>
 
         <section className="stack">
           <StoryCard
             icon={ShieldPlus}
-            title="Quick injury intake"
-            copy="A short, guided check-in with big tap targets and only the details that matter."
+            title={copy.home.supportCardOneTitle}
+            copy={copy.home.supportCardOneCopy}
           />
           <StoryCard
             icon={ChartSpline}
-            title="Clear recovery roadmap"
-            copy="See the current phase, today's tasks, and what unlocks return to training."
+            title={copy.home.supportCardTwoTitle}
+            copy={copy.home.supportCardTwoCopy}
           />
         </section>
       </div>

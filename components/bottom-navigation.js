@@ -13,7 +13,7 @@ const links = [
 ];
 
 export function BottomNavigation() {
-  const { pathname } = useRebound();
+  const { pathname, copy } = useRebound();
 
   return (
     <nav className="bottom-nav" aria-label="Primary">
@@ -24,7 +24,7 @@ export function BottomNavigation() {
           key={href}
         >
           <Icon size={18} />
-          <span>{label}</span>
+          <span>{copy.nav[label.toLowerCase()]}</span>
         </Link>
       ))}
     </nav>
